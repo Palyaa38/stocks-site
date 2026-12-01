@@ -1,6 +1,64 @@
 {
   "date": "Monday, Nov 30, 2026",
-  "updated": "11:55 PM PST",
+  "updated": "Manual update — 10:15 AM PST",
   "session": "LIVE",
-  "picks": []
+  "picks": [
+    {
+      "ticker": "CIRC",
+      "company": "Circle8 Group",
+      "price": "0.37",
+      "change": "+2.76",
+      "setup": "Post-Catalyst Continuation",
+      "status": "WATCH — Up 3% from open, holding support",
+      "status_key": "watch",
+      "entry": "$0.38",
+      "stop": "$0.32",
+      "target": "$0.44–$0.50",
+      "shares": "789",
+      "cost": "300",
+      "max_loss": "$47",
+      "profit_target": "$55–$102",
+      "catalyst": "Yesterday resolved $173M debt — today holding gains. Day high $0.44.",
+      "day_hi": "0.44",
+      "day_lo": "0.34"
+    },
+    {
+      "ticker": "SES",
+      "company": "SES AI Corporation",
+      "price": "0.49",
+      "change": "-5.50",
+      "setup": "Pullback Watch",
+      "status": "WATCH — Pulling back from $0.55 high, wait for bounce",
+      "status_key": "watch",
+      "entry": "$0.50",
+      "stop": "$0.45",
+      "target": "$0.57–$0.62",
+      "shares": "600",
+      "cost": "294",
+      "max_loss": "$30",
+      "profit_target": "$42–$78",
+      "catalyst": "Defense drone/battery pivot, $137M cash no debt — dipping after yesterday's run.",
+      "day_hi": "0.55",
+      "day_lo": "0.49"
+    },
+    {
+      "ticker": "RR",
+      "company": "Richtech Robotics",
+      "price": "0.74",
+      "change": "+3.21",
+      "setup": "Momentum Continuation",
+      "status": "WATCH — Up 3%, near intraday high of $0.77",
+      "status_key": "watch",
+      "entry": "$0.75",
+      "stop": "$0.68",
+      "target": "$0.84–$0.90",
+      "shares": "400",
+      "cost": "296",
+      "max_loss": "$28",
+      "profit_target": "$36–$64",
+      "catalyst": "DUST-E robot platform momentum continuing — steady volume, clean uptrend today.",
+      "day_hi": "0.77",
+      "day_lo": "0.70"
+    }
+  ]
 }
