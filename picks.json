@@ -1,64 +1,6 @@
 {
   "date": "Monday, Nov 30, 2026",
-  "updated": "Manual update — 9:15 AM PST",
+  "updated": "05:07 PM PST",
   "session": "LIVE",
-  "picks": [
-    {
-      "ticker": "CIRC",
-      "company": "Circle8 Group",
-      "price": "0.37",
-      "change": "+171.93",
-      "setup": "Debt Restructuring Catalyst Breakout",
-      "status": "RUNNING — Up 146% from open, high risk late entry",
-      "status_key": "running",
-      "entry": "$0.40",
-      "stop": "$0.28",
-      "target": "$0.50–$0.55",
-      "shares": "250",
-      "cost": "93",
-      "max_loss": "$30",
-      "profit_target": "$33–$46",
-      "catalyst": "366x avg volume — resolved $173M legacy debt + record Q3 revenue up 177% YOY",
-      "day_hi": "0.43",
-      "day_lo": "0.15"
-    },
-    {
-      "ticker": "SES",
-      "company": "SES AI Corporation",
-      "price": "0.54",
-      "change": "+16.47",
-      "setup": "Momentum Breakout / Sub-$1",
-      "status": "WATCH — Up 16% from open, entry window open",
-      "status_key": "watch",
-      "entry": "$0.55",
-      "stop": "$0.46",
-      "target": "$0.63–$0.68",
-      "shares": "333",
-      "cost": "180",
-      "max_loss": "$30",
-      "profit_target": "$30–$47",
-      "catalyst": "Defense drone/battery pivot, $137M cash, no debt — clean balance sheet momentum",
-      "day_hi": "0.54",
-      "day_lo": "0.46"
-    },
-    {
-      "ticker": "RR",
-      "company": "Richtech Robotics",
-      "price": "0.73",
-      "change": "+12.82",
-      "setup": "Catalyst Breakout / Robotics News",
-      "status": "WATCH — Up 11% from open, near intraday high",
-      "status_key": "watch",
-      "entry": "$0.74",
-      "stop": "$0.65",
-      "target": "$0.84–$0.90",
-      "shares": "333",
-      "cost": "243",
-      "max_loss": "$30",
-      "profit_target": "$37–$57",
-      "catalyst": "New DUST-E robot cleaning platform unveiled at ISSA Show 2026 — robotics momentum play",
-      "day_hi": "0.74",
-      "day_lo": "0.65"
-    }
-  ]
+  "picks": []
 }
