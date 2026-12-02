@@ -1,6 +1,64 @@
 {
   "date": "Wednesday, Dec 02, 2026",
-  "updated": "06:38 AM PST",
+  "updated": "7:55 AM PST",
   "session": "LIVE",
-  "picks": []
+  "picks": [
+    {
+      "ticker": "AMOD",
+      "company": "Amod Technologies",
+      "price": "0.70",
+      "change": "+64.06",
+      "setup": "Momentum Breakout / AI Settlement Catalyst",
+      "status": "RUNNING — Up 38% from open, risky entry",
+      "status_key": "running",
+      "entry": "$0.72",
+      "stop": "$0.58",
+      "target": "$0.82–$0.90",
+      "shares": "214",
+      "cost": "150",
+      "max_loss": "$30",
+      "profit_target": "$26–$43",
+      "catalyst": "14x avg volume — AI/retail tech IP settlement with Stratacache. 95M shares traded.",
+      "day_hi": "0.76",
+      "day_lo": "0.46"
+    },
+    {
+      "ticker": "ZEO",
+      "company": "Zeo Energy Corp",
+      "price": "0.32",
+      "change": "+37.49",
+      "setup": "News Catalyst Breakout / Solar Tax Credit",
+      "status": "WATCH — Up 27% from open, near day high",
+      "status_key": "watch",
+      "entry": "$0.34",
+      "stop": "$0.26",
+      "target": "$0.40–$0.45",
+      "shares": "375",
+      "cost": "120",
+      "max_loss": "$30",
+      "profit_target": "$30–$49",
+      "catalyst": "Solar tax credit extension through 2030 announced today — clean energy catalyst.",
+      "day_hi": "0.34",
+      "day_lo": "0.24"
+    },
+    {
+      "ticker": "OCGN",
+      "company": "Ocugen Inc",
+      "price": "0.85",
+      "change": "+13.90",
+      "setup": "Catalyst Breakout / Gene Therapy",
+      "status": "ENTERING — Up 15% from open, near day high — BUY NOW",
+      "status_key": "entering",
+      "entry": "$0.86",
+      "stop": "$0.76",
+      "target": "$0.95–$1.00",
+      "shares": "300",
+      "cost": "255",
+      "max_loss": "$30",
+      "profit_target": "$30–$45",
+      "catalyst": "2027 gene therapy readout + regional licensing deal — OCU400 program expanding globally.",
+      "day_hi": "0.86",
+      "day_lo": "0.74"
+    }
+  ]
 }
