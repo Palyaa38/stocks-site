@@ -1,329 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Stock Picks</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: #0d0d0d;
-      color: #f0f0f0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      padding: 16px;
-      max-width: 480px;
-      margin: 0 auto;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Stock Picks</title>
+<meta name="description" content="Daily stock setups sized for a $300 account with a $100 maximum risk per trade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #eef1f4;
+    --card: #fbfcfd;
+    --ink: #121b24;
+    --muted: #5b6a78;
+    --rule: #cbd3db;
+    --gain: #0a7565;
+    --gain-bg: #cfe9e3;
+    --loss: #b0392d;
+    --loss-bg: #f1d3cf;
+    --warn-bg: #f7e9b8;
+    --warn-ink: #5c4600;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0f1519;
+      --card: #172027;
+      --ink: #e8edf1;
+      --muted: #98a7b4;
+      --rule: #2c3944;
+      --gain: #4fc3ae;
+      --gain-bg: #14403a;
+      --loss: #ee8b7f;
+      --loss-bg: #4a2420;
+      --warn-bg: #3d3311;
+      --warn-ink: #f2dc8a;
     }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16px/1.5 "Instrument Sans", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 {
+    font: 600 clamp(2rem, 8vw, 2.75rem)/1.05 "Newsreader", Georgia, serif;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .limits {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    padding: 12px 0; margin: 0 0 24px;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  }
+  .limits div { display: flex; flex-direction: column; }
+  .limits dt { font-size: .8rem; color: var(--muted); }
+  .limits dd { margin: 0; font-weight: 600; font-size: 1.1rem; }
+  .banner {
+    background: var(--warn-bg); color: var(--warn-ink);
+    padding: 12px 14px; border-radius: 4px; margin: 0 0 20px; font-size: .95rem;
+  }
+  .empty { padding: 28px 0; color: var(--muted); }
+  .empty strong { display: block; color: var(--ink); font-size: 1.1rem; margin-bottom: 4px; }
 
-    header {
-      text-align: center;
-      padding: 20px 0 12px;
-      border-bottom: 1px solid #222;
-      margin-bottom: 20px;
-    }
+  .ticket {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 16px;
+    margin: 0 0 16px;
+  }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .sym { font: 600 2rem/1 "Newsreader", Georgia, serif; margin: 0; }
+  .px { text-align: right; }
+  .px b { font-size: 1.15rem; }
+  .chg { font-size: .9rem; margin-left: 6px; }
+  .chg.up { color: var(--gain); }
+  .chg.down { color: var(--loss); }
 
-    header h1 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #00e676;
-      letter-spacing: 1px;
-    }
+  .ladder { margin: 18px 0 6px; }
+  .bar { display: flex; height: 14px; border-radius: 2px; overflow: hidden; position: relative; }
+  .bar .risk { flex: 1; background: var(--loss-bg); }
+  .bar .reward { flex: 2; background: var(--gain-bg); }
+  .bar .pin {
+    position: absolute; top: -4px; bottom: -4px; width: 3px;
+    background: var(--ink); left: calc(33.333% - 1.5px);
+  }
+  .marks { display: flex; margin-top: 8px; font-size: .85rem; }
+  .marks > div { flex: 1; }
+  .marks > div:nth-child(2) { text-align: center; }
+  .marks > div:last-child { text-align: right; }
+  .marks small { display: block; color: var(--muted); font-size: .75rem; }
+  .marks .s { color: var(--loss); font-weight: 600; }
+  .marks .t { color: var(--gain); font-weight: 600; }
 
-    header p {
-      font-size: 0.75rem;
-      color: #666;
-      margin-top: 4px;
-    }
+  .facts {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--rule);
+  }
+  .facts dt { font-size: .75rem; color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+  .facts dd.l { color: var(--loss); }
+  .facts dd.g { color: var(--gain); }
+  .note { margin: 14px 0 0; font-size: .95rem; color: var(--muted); }
 
-    .card {
-      background: #1a1a1a;
-      border: 1px solid #2a2a2a;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .rank {
-      font-size: 0.7rem;
-      color: #555;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .ticker {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #00e676;
-    }
-
-    .price {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .change-up { color: #00e676; font-weight: 700; font-size: 0.9rem; }
-    .change-down { color: #ff5252; font-weight: 700; font-size: 0.9rem; }
-
-    .setup-type {
-      font-size: 0.72rem;
-      background: #00e67620;
-      color: #00e676;
-      border: 1px solid #00e67640;
-      border-radius: 20px;
-      padding: 2px 10px;
-      display: inline-block;
-      margin-bottom: 8px;
-    }
-
-    .status-badge {
-      display: block;
-      width: 100%;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 12px;
-    }
-
-    .status-fresh    { background: #1a2a1a; color: #00e676; border: 1px solid #00e67650; }
-    .status-watch    { background: #1a1a2a; color: #82b1ff; border: 1px solid #82b1ff50; }
-    .status-entering { background: #00e676; color: #000; border: 1px solid #00e676; animation: pulse 1s infinite; }
-    .status-running  { background: #2a1a00; color: #ffd740; border: 1px solid #ffd74050; }
-    .status-missed   { background: #2a1a1a; color: #ff5252; border: 1px solid #ff525250; }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.75; }
-    }
-
-    .rows { display: flex; flex-direction: column; gap: 7px; }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      padding: 6px 0;
-      border-bottom: 1px solid #252525;
-    }
-
-    .row:last-child { border-bottom: none; }
-
-    .row-label { color: #888; }
-
-    .row-value { font-weight: 600; color: #f0f0f0; }
-
-    .row-value.green { color: #00e676; }
-    .row-value.red { color: #ff5252; }
-    .row-value.yellow { color: #ffd740; }
-
-    .catalyst {
-      margin-top: 12px;
-      background: #111;
-      border-left: 3px solid #ffd740;
-      border-radius: 4px;
-      padding: 8px 10px;
-      font-size: 0.75rem;
-      color: #bbb;
-      line-height: 1.5;
-    }
-
-    .catalyst span { color: #ffd740; font-weight: 700; }
-
-    .trade-plan {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .trade-section {
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .buy-section {
-      background: #00e67610;
-      border: 1px solid #00e67630;
-    }
-
-    .sell-section {
-      background: #ff525210;
-      border: 1px solid #ff525230;
-    }
-
-    .trade-title {
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      margin-bottom: 7px;
-    }
-
-    .buy-section .trade-title { color: #00e676; }
-    .sell-section .trade-title { color: #ff5252; }
-
-    .trade-rule {
-      font-size: 0.75rem;
-      color: #ccc;
-      padding: 3px 0;
-      border-bottom: 1px solid #ffffff08;
-      line-height: 1.4;
-    }
-
-    .trade-rule:last-child { border-bottom: none; }
-    .trade-rule strong { color: #fff; }
-
-    .warning {
-      background: #1a1000;
-      border: 1px solid #ffd74040;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.72rem;
-      color: #999;
-      text-align: center;
-      margin-top: 20px;
-      line-height: 1.6;
-    }
-
-    .warning strong { color: #ffd740; }
-
-    .updated {
-      text-align: center;
-      font-size: 0.7rem;
-      color: #444;
-      margin-top: 16px;
-      padding-bottom: 20px;
-    }
-
-    .no-picks {
-      text-align: center;
-      padding: 40px 20px;
-      color: #555;
-      font-size: 0.9rem;
-    }
-  </style>
+  .disclaimer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: .85rem; color: var(--muted); }
+  .disclaimer strong { color: var(--ink); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--gain); outline-offset: 2px; }
+</style>
 </head>
 <body>
+<main>
+  <h1>Daily stock picks</h1>
+  <p class="sub" id="sub">Loading today's picks.</p>
 
-  <header>
-    <h1>📈 DAILY PICKS</h1>
-    <p id="date-line">Loading...</p>
-  </header>
+  <dl class="limits" id="limits" hidden>
+    <div><dt>Account size</dt><dd id="acct"></dd></div>
+    <div><dt>Max risk per trade</dt><dd id="maxrisk"></dd></div>
+  </dl>
 
-  <div id="picks-container">
-    <!-- Injected by update script -->
-  </div>
+  <div id="banner"></div>
+  <div id="picks" aria-live="polite"></div>
 
-  <div class="warning">
-    <strong>⚠️ Disclaimer</strong><br>
-    These are research setups only. Do NOT trade without confirming live price, volume, and your own analysis. Max risk $100 per trade. Account size $300.
-  </div>
+  <p class="disclaimer">
+    <strong>Research only.</strong> These setups come from automated rules on the last market close, not from live prices.
+    Check the live price and volume before you trade, and make your own call. You can lose money.
+  </p>
+</main>
 
-  <div class="updated" id="updated-line"></div>
+<script>
+(function () {
+  var money = function (n) { return "$" + Number(n).toFixed(2); };
+  var el = function (tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  };
+  var fmtDate = function (iso) {
+    var d = new Date(iso + "T12:00:00");
+    return d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  };
 
-  <script>
-    // Load picks from picks.json
-    const base = window.location.pathname.replace(/\/[^/]*$/, '/');
-    fetch(base + 'picks.json?v=' + Date.now())
-      .then(r => r.json())
-      .then(data => {
-        document.getElementById('date-line').textContent = data.date || '';
-        document.getElementById('updated-line').textContent = 'Updated: ' + (data.updated || '');
+  function banner(text) {
+    var b = el("p", "banner", text);
+    document.getElementById("banner").appendChild(b);
+  }
 
-        const container = document.getElementById('picks-container');
+  function empty(title, body) {
+    var wrap = el("div", "empty");
+    wrap.appendChild(el("strong", "", title));
+    wrap.appendChild(document.createTextNode(body));
+    document.getElementById("picks").appendChild(wrap);
+  }
 
-        if (!data.picks || data.picks.length === 0) {
-          container.innerHTML = '<div class="no-picks">No picks today — market may be closed or no setups met the rules.</div>';
-          return;
-        }
+  function mark(cls, label, value) {
+    var d = el("div");
+    d.appendChild(el("small", "", label));
+    d.appendChild(el("span", cls, money(value)));
+    return d;
+  }
 
-        data.picks.forEach((p, i) => {
-          const changeClass = parseFloat(p.change) >= 0 ? 'change-up' : 'change-down';
-          const changeSign = parseFloat(p.change) >= 0 ? '+' : '';
-          container.innerHTML += `
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <div class="rank">#${i+1} Pick</div>
-                  <div class="ticker">${p.ticker}</div>
-                  <div>${p.company}</div>
-                </div>
-                <div style="text-align:right">
-                  <div class="price">$${p.price}</div>
-                  <div class="${changeClass}">${changeSign}${p.change}%</div>
-                </div>
-              </div>
-              <div class="setup-type">${p.setup}</div>
-              <div class="status-badge status-${p.status_key || 'fresh'}">${p.status || 'Checking...'}</div>
-              <div class="rows">
-                <div class="row">
-                  <span class="row-label">Day High / Low</span>
-                  <span class="row-value"><span class="green">$${p.day_hi}</span> / <span class="red">$${p.day_lo}</span></span>
-                </div>
-                <div class="row">
-                  <span class="row-label">Entry trigger</span>
-                  <span class="row-value yellow">${p.entry}</span>
-                </div>
-                <div class="row">
-                  <span class="row-label">Stop-loss</span>
-                  <span class="row-value red">${p.stop}</span>
-                </div>
-                <div class="row">
-                  <span class="row-label">Target</span>
-                  <span class="row-value green">${p.target}</span>
-                </div>
-                <div class="row">
-                  <span class="row-label">Position size</span>
-                  <span class="row-value">${p.shares} shares (~$${p.cost})</span>
-                </div>
-                <div class="row">
-                  <span class="row-label">Max loss</span>
-                  <span class="row-value red">${p.max_loss}</span>
-                </div>
-                <div class="row">
-                  <span class="row-label">Profit target</span>
-                  <span class="row-value green">${p.profit_target}</span>
-                </div>
-              </div>
-              <div class="catalyst"><span>⚡ Catalyst:</span> ${p.catalyst}</div>
+  function fact(label, value, cls) {
+    var d = el("div");
+    d.appendChild(el("dt", "", label));
+    d.appendChild(el("dd", cls || "", value));
+    return d;
+  }
 
-              <div class="trade-plan">
-                <div class="trade-section buy-section">
-                  <div class="trade-title">🟢 WHEN TO BUY</div>
-                  <div class="trade-rule">Price breaks above <strong>${p.entry}</strong> on Robinhood</div>
-                  <div class="trade-rule">Volume is spiking (green candle, fast movement)</div>
-                  <div class="trade-rule">Time: <strong>6:30–8:00 AM PST only</strong> — best momentum window</div>
-                  <div class="trade-rule">Do NOT buy if it already ran 20%+ from open</div>
-                </div>
-                <div class="trade-section sell-section">
-                  <div class="trade-title">🔴 WHEN TO SELL</div>
-                  <div class="trade-rule">Hit target <strong>${p.target}</strong> → sell everything immediately</div>
-                  <div class="trade-rule">Price drops to <strong>${p.stop}</strong> → sell, no hesitation</div>
-                  <div class="trade-rule">Time: <strong>Exit by 12:30 PM PST</strong> — do NOT hold overnight</div>
-                  <div class="trade-rule">If flat 30+ min after entry with no movement → exit</div>
-                </div>
-              </div>
-            </div>
-          `;
-        });
-      })
-      .catch(() => {
-        document.getElementById('picks-container').innerHTML =
-          '<div class="no-picks">Could not load picks. Check back after 6:30 AM PST.</div>';
-      });
-  </script>
+  function ticket(p) {
+    var t = el("article", "ticket");
 
+    var head = el("div", "head");
+    head.appendChild(el("h2", "sym", p.symbol));
+    var px = el("div", "px");
+    px.appendChild(el("b", "", money(p.price)));
+    var up = p.change_pct >= 0;
+    px.appendChild(el("span", "chg " + (up ? "up" : "down"), (up ? "+" : "") + p.change_pct.toFixed(2) + "% on the day"));
+    head.appendChild(px);
+    t.appendChild(head);
+
+    var ladder = el("div", "ladder");
+    ladder.setAttribute("role", "img");
+    ladder.setAttribute("aria-label", "Stop " + money(p.stop) + ", entry " + money(p.entry) + ", target " + money(p.target));
+    var bar = el("div", "bar");
+    bar.appendChild(el("div", "risk"));
+    bar.appendChild(el("div", "reward"));
+    bar.appendChild(el("div", "pin"));
+    ladder.appendChild(bar);
+    var marks = el("div", "marks");
+    marks.appendChild(mark("s", "Stop", p.stop));
+    marks.appendChild(mark("", "Entry", p.entry));
+    marks.appendChild(mark("t", "Target", p.target));
+    ladder.appendChild(marks);
+    t.appendChild(ladder);
+
+    var facts = el("dl", "facts");
+    facts.appendChild(fact("Shares", String(p.shares)));
+    facts.appendChild(fact("Cost", money(p.cost)));
+    facts.appendChild(fact("Volume vs average", p.volume_ratio.toFixed(1) + "x"));
+    facts.appendChild(fact("Loss at stop", "-" + money(p.risk), "l"));
+    facts.appendChild(fact("Gain at target", "+" + money(p.reward), "g"));
+    facts.appendChild(fact("RSI", String(p.rsi)));
+    t.appendChild(facts);
+
+    if (p.note) t.appendChild(el("p", "note", p.note));
+    return t;
+  }
+
+  function render(data) {
+    var sub = document.getElementById("sub");
+    var picks = data.picks || [];
+
+    if (data.status === "pending" || !data.generated_at) {
+      sub.textContent = "No picks yet.";
+      empty("The first update hasn't run.", "In your repository, open the Actions tab, choose Daily picks, and select Run workflow.");
+      return;
+    }
+
+    document.getElementById("acct").textContent = "$" + data.account;
+    document.getElementById("maxrisk").textContent = "$" + data.max_risk;
+    document.getElementById("limits").hidden = false;
+
+    sub.textContent = data.data_date
+      ? "Setups from the close on " + fmtDate(data.data_date) + "."
+      : "Latest setups.";
+
+    if (data.data_date) {
+      var age = (Date.now() - new Date(data.data_date + "T12:00:00").getTime()) / 86400000;
+      if (age > 4) banner("These picks are " + Math.floor(age) + " days old. The daily update may have stopped. Check the Actions tab in your repository.");
+    }
+
+    if (!picks.length) {
+      empty("No setups met the rules today.", "Sitting out is a valid trade. The site checks again after the next market close.");
+      return;
+    }
+    picks.forEach(function (p) { document.getElementById("picks").appendChild(ticket(p)); });
+  }
+
+  fetch("picks.json?v=" + Date.now(), { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(render)
+    .catch(function () {
+      document.getElementById("sub").textContent = "Picks didn't load.";
+      empty("Couldn't read picks.json.", "Make sure picks.json is in the same folder as index.html, then reload.");
+    });
+})();
+</script>
 </body>
 </html>
